@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.5.xsd">
+
+    <changeSet id="1" author="taskflow">
+        <createTable tableName="task_boards">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="board_stages">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="board_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_stage_board" referencedTableName="task_boards" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="order_index" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="task_items">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="stage_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_task_stage" referencedTableName="board_stages" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="task_logs">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="task_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_log_task" referencedTableName="task_items" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="from_stage_id" type="BIGINT">
+                <constraints nullable="true" foreignKeyName="fk_log_from_stage" referencedTableName="board_stages" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="to_stage_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_log_to_stage" referencedTableName="board_stages" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="moved_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

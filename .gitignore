@@ -1,0 +1,6 @@
+.gradle/
+build/
+taskflow_db.*
+.idea/
+*.class
+*.jar
